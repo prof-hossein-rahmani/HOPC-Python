@@ -131,10 +131,16 @@ print(f"remaining {left} elapsed {time.time() - t0:.0f}s")
 pairs = list(itertools.combinations((1, 2, 3, 4), 2))
 if not left and all(os.path.exists(f"{a.out}/pair{p}{q}.json") for p, q in pairs):
     R = {f"{p}{q}": json.load(open(f"{a.out}/pair{p}{q}.json")) for p, q in pairs}
+    paper = {"Holistic HOPC": "32.3 25.2 27.4 17.0 38.6 38.8 42.9 25.9 36.1 27.0 42.2 28.5 31.8",
+             "STK-D": "32.8 25.1 38.7 22.7 23.7 23.4 29.0 19.2 27.9 28.0 24.5 30.1 27.1",
+             "Local HOPC": "42.3 46.5 39.1 49.8 35.0 39.3 51.9 34.4 57.9 35.3 60.5 36.5 44.0",
+             "Local HOPC+STK-D": "52.7 51.8 59.0 57.5 42.8 44.2 58.1 38.4 63.2 43.8 66.3 48.0 52.2"}
     lines = ["method," + ",".join(f"V{p}V{q}->V{v}" for p, q in pairs for v in (1, 2, 3, 4) if v not in (p, q)) + ",mean"]
     for name in next(iter(R.values())):
         vals = [100 * R[f"{p}{q}"][name]["acc"][str(v)] for p, q in pairs for v in (1, 2, 3, 4) if v not in (p, q)]
         lines.append(name + "," + ",".join(f"{x:.1f}" for x in vals) + f",{np.mean(vals):.1f}")
+        if name in paper:
+            lines.append(name + " [paper]," + paper[name].replace(" ", ","))
     open(f"{a.out}/uwa3d_results.csv", "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
     for k, v in R.items():

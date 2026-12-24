@@ -1,0 +1,10 @@
+method,accuracy
+U3_STKD_multiscale,65.90364220804662
+U4_Local_multiscale,73.47975229343398
+U2_cross_radius,73.28687873816871
+U6_raw_fusion,78.40183321003332
+overall_selected,78.4330441963005
+U3_STKD_multiscale_fusion,75.62646791245137
+U4_Local_multiscale_fusion,76.75041462416621
+U5_joint_multiscale,78.4330441963005
+U6_normalised_fusion,78.06199663299013
