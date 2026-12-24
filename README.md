@@ -22,14 +22,14 @@ The baseline evaluation builds `libhik.so`. The radius experiment uses base radi
 
 ## Reported results (%)
 
-| Method | TPAMI 2016 | Improved baseline | Latest observed |
+| Method | TPAMI 2016 | HOPC-Python | MultiScale-HOPC* |
 |---|---:|---:|---:|
 | Holistic HOPC | 31.8 | 49.30 | 50.92 |
 | STK-D | 27.1 | 57.31 | 65.90 |
 | Local HOPC | 44.0 | 64.85 | 73.48 |
 | Local HOPC + STK-D | 52.2 | 72.67 | 78.43 |
 
-Holistic is the best observed fixed radius; the other latest results use training-view selection. These are user-run experimental results, not independently replicated here. Archived results are under `reported_results/`; they are intentionally separated from runtime caches so fresh runs do not silently skip evaluation.
+*Holistic is the best observed fixed radius, not a multiscale fusion result; the other latest results use training-view selection. These are user-run experimental results, not independently replicated here. Archived results are under `reported_results/`; they are intentionally separated from runtime caches so fresh runs do not silently skip evaluation.
 
 ## Limitations
 
