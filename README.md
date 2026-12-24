@@ -1,52 +1,38 @@
-# HOPC-Python
+# MultiScale-HOPC — UWA3DII
 
-Python implementation of **Histogram of Oriented Principal Components for Cross-View Action Recognition** (Rahmani et al., IEEE TPAMI, 2016), with C++ acceleration. Supports UWA3D II and MSR Gesture3D. Numerical results may differ from the original paper.
+Experimental extension of HOPC (Rahmani et al., IEEE TPAMI 2016). This snapshot preserves the scripts used for the reported December 2026 experiments. It is not the original paper implementation.
 
-## Installation
+## Setup and reproduction
 
-Python 3, a C++ compiler available as `g++` (on macOS install Xcode Command Line Tools with `xcode-select --install`), and the dependencies below. Kernels compile automatically on first use. Linux and macOS are intended targets; Windows is not tested. Compiler/BLAS versions may affect numerical results.
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python smoke_test.py
-```
-
-## Data preparation and experiments
-
-Obtain datasets from their original distributors under their terms. No dataset files are included. Use fresh output directories for a new run; scripts resume existing outputs and do not check whether cached outputs match changed parameters.
-
-### UWA3D II
-
-Set `U` to the directory directly containing 1,070 MATLAB v7.3 depth files named `aXX_sXX_vXX.mat`, with HDF5 dataset `curFrame`.
+From the repository root, install Python dependencies (`python -m pip install -r requirements.txt`) and a C++ compiler. Download and unpack the depth ROI archive from [UWA3DII](https://huggingface.co/datasets/prof-hossein-rahmani/UWA3DII) into `UWA3D-Depth` (1070 sequences).
 
 ```sh
-U=/path/to/UWA3D-Depth
-python -u extract_uwa_v2.py "$U" feat_u
-python -u codebook_uwa.py "$U" feat_u codes_u
-python -u evaluate_uwa.py "$U" feat_u codes_u results_u
+python -u extract_uwa_v2.py UWA3D-Depth feat_u
+python -u codebook_uwa.py UWA3D-Depth feat_u codes_u
+python -u evaluate_uwa.py UWA3D-Depth feat_u codes_u results_u
+python -u experiment_uwa_radius.py extract
+python -u experiment_uwa_radius.py codebook
+python -u experiment_uwa_radius.py evaluate
+python -u experiment_uwa_radius.py summary
+python -u experiment_uwa_fusion.py
+python -u experiment_uwa_fusion.py --summary-only
 ```
 
-Six training-view pairs, two separate held-out views per pair; 18 vocabularies across three local descriptor volumes. Results: `results_u/uwa3d_results.csv`.
+The baseline evaluation builds `libhik.so`. The radius experiment uses base radii 5%, 10%, 15%, 20% of estimated subject height, with local descriptor support multipliers 1, 2, 3. Fusion averages kernels across selected radius groups and tunes fusion weights and SVM C using the two training views. The two other views are held out for outer testing; all six training pairs are evaluated.
 
-### MSR Gesture3D
+## Reported results (%)
 
-Set `G` to the directory directly containing MATLAB v7.3 files named `sub_depth_<subject>_<index>.mat` with HDF5 dataset `depth_part`. Three empty files are skipped, leaving 333 sequences. Labels are `(index-1)//3`.
+| Method | TPAMI 2016 | Improved baseline | Latest observed |
+|---|---:|---:|---:|
+| Holistic HOPC | 31.8 | 49.30 | 50.92 |
+| STK-D | 27.1 | 57.31 | 65.90 |
+| Local HOPC | 44.0 | 64.85 | 73.48 |
+| Local HOPC + STK-D | 52.2 | 72.67 | 78.43 |
 
-```sh
-G=/path/to/MSRGesture3D/gestureData
-python -u extract_v2.py "$G" feat_g
-python -u codebook_v2.py "$G" feat_g codes_g
-python -u evaluate_v2.py "$G" feat_g codes_g results_g
-```
+Holistic is the best observed fixed radius; the other latest results use training-view selection. These are user-run experimental results, not independently replicated here. Archived results are under `reported_results/`; they are intentionally separated from runtime caches so fresh runs do not silently skip evaluation.
 
-Ten outer leave-one-subject-out folds; three geometries and four local variants give 120 vocabularies. Results: `results_g/summary.json`. Scripts support `--budget` (seconds); repeat until remaining work is zero. Use one process per output directory.
+## Limitations
 
-## Citation
+Inner validation reuses codebooks and supervised feature selection fitted on both outer training views. Subject height estimation aggregates unlabeled sequences by subject and camera, including held-out views. Thus the protocol is not fully nested or strictly inductive. The reported results use one vocabulary seed; uncertainty and independent replication remain outstanding. Multiscale Holistic HOPC and three-way fusion are not implemented in this snapshot.
 
-Please cite Hossein Rahmani, Arif Mahmood, Du Q. Huynh and Ajmal Mian, *Histogram of Oriented Principal Components for Cross-View Action Recognition*, IEEE Transactions on Pattern Analysis and Machine Intelligence, 2016. See `CITATION.cff`.
-
-## Licence
-
-No software licence has been specified.
+Please cite the original HOPC paper using the repository's CITATION.cff and identify this experimental extension separately.
