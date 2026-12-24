@@ -43,6 +43,32 @@ python -u evaluate_v2.py "$G" feat_g codes_g results_g
 
 Ten outer leave-one-subject-out folds; three geometries and four local variants give 120 vocabularies. Results: `results_g/summary.json`. Scripts support `--budget` (seconds); repeat until remaining work is zero. Use one process per output directory.
 
+## Reported results (%)
+
+### UWA3DII — Cross-view action recognition
+
+| Method | TPAMI 2016 | HOPC-Python |
+|---|---:|---:|
+| Holistic HOPC | 31.80 | 49.30 |
+| STK-D | 27.10 | 57.31 |
+| Local HOPC | 44.00 | 64.85 |
+| Local HOPC + STK-D | 52.20 | **72.67** |
+
+### MSR Gesture3D — Leave-one-subject-out evaluation
+
+| Method | TPAMI 2016 | HOPC-Python |
+|---|---:|---:|
+| Holistic HOPC | 96.20 | 95.70 |
+| Local HOPC + STK-D | 93.60 | **95.80** |
+
+Numerical results may differ from those reported in the original paper due to implementation choices and experimental configurations. For UWA3DII, inner validation shares codebooks and supervised feature selection across training views, and subject height estimation uses unlabelled sequences grouped by subject and camera, including held-out views.
+
+### Multiscale extension
+
+A multiscale extension of HOPC-Python is also available, achieving **78.43%** mean cross-view recognition accuracy on UWA3DII.
+
+See the [MultiScale-HOPC branch](https://github.com/prof-hossein-rahmani/HOPC-Python/tree/multiscale) for methodology, source code and experimental results.
+
 ## Citation
 
 Please cite Hossein Rahmani, Arif Mahmood, Du Q. Huynh and Ajmal Mian, *Histogram of Oriented Principal Components for Cross-View Action Recognition*, IEEE Transactions on Pattern Analysis and Machine Intelligence, 2016. See `CITATION.cff`.
