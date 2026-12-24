@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+.venv/
+.DS_Store
+*.mat
+*.npz
+*.zip
+*.rar
+feat_*/
+codes_*/
+results_*/
+UWA3D-Depth/
+MSRGesture3D/
+MSRAction3D/

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the original HOPC paper."
+title: "HOPC-Python"
+type: software
+authors:
+  - family-names: Rahmani
+    given-names: Hossein
+preferred-citation:
+  type: article
+  title: "Histogram of Oriented Principal Components for Cross-View Action Recognition"
+  authors:
+    - family-names: Rahmani
+      given-names: Hossein
+    - family-names: Mahmood
+      given-names: Arif
+    - family-names: Huynh
+      given-names: Du Q.
+    - family-names: Mian
+      given-names: Ajmal
+  journal: "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+  year: 2016
